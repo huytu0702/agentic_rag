@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic Multimodal RAG Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <div class="settings-panel">
+                <button class="settings-button" onclick="openSettings()">⚙️</button>
+            </div>
+            <h1>🤖 Agentic Multimodal RAG</h1>
+            <p>Smart AI with document search + web intelligence</p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    <div>👋 Hello! I'm your agentic multimodal RAG assistant. I intelligently combine document search
+                        with web intelligence to give you the best answers. I can search your documents first, and if
+                        needed, I'll also search the web for additional context. What would you like to know?</div>
+                    <div class="message-time" id="welcomeTime"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <textarea class="chat-input" id="chatInput" placeholder="Type your question here..."
+                        rows="1"></textarea>
+                </div>
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <div class="image-modal-content">
+            <button class="image-modal-close" onclick="closeImageModal()">&times;</button>
+            <img id="modalImage" src="" alt="Retrieved Image" />
+            <div class="image-modal-info" id="modalImageInfo"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <button class="close-button" onclick="closeSettings()">&times;</button>
+            <h3>Settings</h3>
+            <div class="setting-item">
+                <label for="apiUrl">API URL:</label>
+                <input type="text" id="apiUrl" value="http://localhost:8000" />
+            </div>
+            <div class="setting-item">
+                <label for="topK">Number of images to retrieve:</label>
+                <input type="number" id="topK" value="3" min="1" max="10" />
+            </div>
+            <div class="setting-item">
+                <div class="mode-toggle">
+                    <label>Mode:</label>
+                    <div class="toggle-switch" id="modeToggle" onclick="toggleMode()">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <span id="modeLabel">Direct RAG</span>
+                </div>
+                <div class="mode-description" id="modeDescription">
+                    Fast retrieval from documents only
+                </div>
+            </div>
+            <button onclick="saveSettings()"
+                style="background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px;">Save
+                Settings</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

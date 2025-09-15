@@ -1,0 +1,21 @@
+# FastAPI and server dependencies
+fastapi==0.116.1
+uvicorn[standard]==0.27.1
+pydantic==2.6.1
+
+# RAG chain dependencies
+python-dotenv==1.0.0
+qdrant-client==1.8.0
+langchain-google-genai==0.0.8
+langchain-core==0.2.10
+Pillow==10.2.0
+numpy==1.26.4
+voyageai==0.1.0
+
+# LangGraph and web search dependencies
+langgraph==0.2.45
+langchain-community==0.3.12
+tavily-python==0.3.3
+
+# Additional utilities
+python-multipart==0.0.9 

@@ -1,0 +1,15 @@
+# Environment Variables Template
+# Copy this content to a .env file in your project root
+
+# Voyage AI API Key - Get from https://dash.voyageai.com
+VOYAGE_API_KEY=your_voyage_api_key_here
+
+# Qdrant Cloud API Key and URL - Get from https://cloud.qdrant.io
+QDRANT_API_KEY=your_qdrant_api_key_here
+QDRANT_CLUSTER_URL=your_qdrant_cluster_url_here
+
+# Google AI API Key - Get from https://aistudio.google.com/app/apikey
+GOOGLE_API_KEY=your_google_api_key_here
+
+# Tavily Search API Key - Get from https://tavily.com
+TAVILY_API_KEY=your_tavily_api_key_here 
